@@ -76,7 +76,7 @@
             --input-bg: #e2e8f0;
         }
 
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -1810,6 +1810,24 @@
                                 </div>
                             </label>
 
+                            <label class="radio-card" data-value="vanilla_z">
+                                <input type="radio" name="discount_profile" value="vanilla_z">
+                                <span class="radio-icon">🦄</span>
+                                <div class="radio-info">
+                                    <span class="radio-title">Vanilla Unicorn - Zarząd</span>
+                                    <span class="radio-desc">-15% Ogólny | Naprawa/Mycie Free</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card" data-value="vanilla_p">
+                                <input type="radio" name="discount_profile" value="vanilla_p">
+                                <span class="radio-icon">🦄</span>
+                                <div class="radio-info">
+                                    <span class="radio-title">Vanilla Unicorn - Pracownik</span>
+                                    <span class="radio-desc">-10% Ogólny | Naprawa/Mycie Free</span>
+                                </div>
+                            </label>
+
                             <div class="sub-column-title">Frakcje Zniżki</div>
 
                             <label class="radio-card" data-value="doj_z">
@@ -2817,6 +2835,12 @@
             } else if (profile === 'weed_p') {
                 mainCompDisc = 0.10;
                 compKey = 'weed_p';
+            } else if (profile === 'vanilla_z') {
+                mainCompDisc = 0.15;
+                compKey = 'vanilla_z';
+            } else if (profile === 'vanilla_p') {
+                mainCompDisc = 0.10;
+                compKey = 'vanilla_p';
             }
 
             const ftCouponDisc = parseFloat(document.getElementById('ft-coupon-select').value) || 0;
