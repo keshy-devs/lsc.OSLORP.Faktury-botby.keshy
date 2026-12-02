@@ -97,7 +97,7 @@
 
         body {
             background-color: var(--bg-dark);
-            background-size: 30px 30px, 30px 30px, 100% 100%, cover;
+            background-size: 32px 32px, 32px 32px, 100% 100%, cover;
             background-position: center;
             background-blend-mode: normal;
             background-attachment: fixed;
@@ -108,14 +108,14 @@
             overflow-x: hidden;
         }
 
-        /* --- MOTYWY TŁA (ŚWIĄTECZNY JAKO DOMYŚLNY) --- */
+        /* --- DEDYKOWANE MOTYWY TŁA (OSOBNE ŚWIĄTECZNE TŁO) --- */
         body[data-bg="xmas"],
         body[data-bg="default"] {
             background-image:
-                linear-gradient(rgba(255, 42, 60, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(255, 42, 60, 0.22) 0%, rgba(12, 24, 20, 0.78) 65%, rgba(8, 10, 16, 0.92) 100%),
-                url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=2560&auto=format&fit=crop');
+                radial-gradient(circle at 18% 12%, rgba(255, 42, 60, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 82% 18%, rgba(0, 255, 136, 0.18) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(10, 24, 18, 0.72) 0%, rgba(24, 10, 14, 0.78) 55%, rgba(7, 10, 14, 0.92) 100%),
+                url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=2560&auto=format&fit=crop');
         }
 
         body[data-bg="nightcity"] {
@@ -175,8 +175,8 @@
             height: 2px;
             background: repeating-linear-gradient(
                 90deg,
-                rgba(255,255,255,0.12) 0px,
-                rgba(255,255,255,0.12) 18px,
+                rgba(255, 255, 255, 0.14) 0px,
+                rgba(255, 255, 255, 0.14) 18px,
                 transparent 18px,
                 transparent 24px
             );
@@ -188,6 +188,7 @@
             border-radius: 50% 50% 45% 45%;
             margin-top: 3px;
             position: relative;
+            will-change: opacity, transform;
             animation: bulbBlink 1.8s infinite alternate ease-in-out;
         }
 
@@ -231,7 +232,7 @@
             100% { opacity: 1; transform: scale(1.08); }
         }
 
-        /* --- PADAJĄCY ŚNIEG --- */
+        /* --- PADAJĄCY ŚNIEG (GPU TRANSFORM ONLY) --- */
         #snow-container {
             position: fixed;
             inset: 0;
@@ -242,18 +243,21 @@
 
         .snowflake {
             position: absolute;
-            top: -15px;
+            top: -20px;
             color: #fff;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
             pointer-events: none;
+            will-change: transform;
             animation-name: snowFall;
+            animation-duration: var(--dur, 11s);
+            animation-delay: var(--delay, 0s);
             animation-timing-function: linear;
             animation-iteration-count: infinite;
         }
 
         @keyframes snowFall {
             0% {
-                transform: translate3d(0, -15px, 0) rotate(0deg);
+                transform: translate3d(0, -20px, 0) rotate(0deg);
             }
             50% {
                 transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
@@ -277,12 +281,12 @@
             position: sticky;
             top: 28px;
             z-index: 180;
-            background: linear-gradient(135deg, rgba(16, 19, 26, 0.92) 0%, rgba(var(--accent-rgb), 0.12) 50%, rgba(16, 19, 26, 0.92) 100%);
+            background: linear-gradient(135deg, rgba(16, 19, 26, 0.92) 0%, rgba(var(--accent-rgb), 0.14) 50%, rgba(16, 19, 26, 0.92) 100%);
             backdrop-filter: blur(16px) saturate(150%);
             -webkit-backdrop-filter: blur(16px) saturate(150%);
             border: 1px solid var(--panel-border);
             border-bottom: 2px solid var(--accent-main);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 8px 12px;
             margin-bottom: 22px;
             display: flex;
@@ -304,11 +308,11 @@
         .nav-pill-btn {
             position: relative;
             overflow: hidden;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(var(--accent-rgb), 0.32);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(var(--accent-rgb), 0.35);
             color: var(--text-main);
             padding: 6px 12px;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.6px;
@@ -320,29 +324,30 @@
             gap: 6px;
         }
 
-        .nav-pill-btn::before {
+        .nav-pill-btn::after {
             content: '';
             position: absolute;
             top: 0;
-            left: -120%;
-            width: 80%;
+            left: -130%;
+            width: 75%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            transform: skewX(-20deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            transform: skewX(-22deg);
             transition: left 0.45s ease;
+            pointer-events: none;
         }
 
-        .nav-pill-btn:hover::before {
-            left: 140%;
+        .nav-pill-btn:hover::after {
+            left: 150%;
         }
 
         .nav-pill-btn:hover,
         .nav-pill-btn.active {
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.14));
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.34), rgba(var(--accent-rgb), 0.14));
             border-color: var(--accent-main);
             color: #fff;
             transform: translateY(-2px);
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.45);
+            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.48);
         }
 
         .nav-pill-btn:active {
@@ -361,7 +366,7 @@
         .nav-mini-stat {
             background: rgba(7, 9, 12, 0.72);
             border: 1px solid rgba(var(--accent-rgb), 0.28);
-            border-radius: 6px;
+            border-radius: 7px;
             padding: 4px 10px;
             color: var(--text-dim);
             display: inline-flex;
@@ -396,10 +401,10 @@
             border-left: 4px solid var(--neon-green);
             color: #fff;
             padding: 12px 18px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 13px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.7), 0 0 15px rgba(var(--accent-rgb), 0.25);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(var(--accent-rgb), 0.25);
             animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
             pointer-events: auto;
         }
@@ -424,7 +429,7 @@
             border: 1px solid var(--panel-border);
             border-left: 3px solid var(--accent-main);
             padding: 8px 14px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
             color: var(--text-dim);
@@ -452,7 +457,7 @@
             border-top: 1px solid var(--panel-border);
             border-right: 1px solid var(--panel-border);
             border-bottom: 1px solid var(--panel-border);
-            border-radius: 0 10px 10px 0;
+            border-radius: 0 12px 12px 0;
             padding: 16px;
             box-shadow: 10px 10px 40px rgba(0, 0, 0, 0.8);
             z-index: 200;
@@ -472,12 +477,12 @@
             right: -44px;
             top: 12px;
             width: 44px;
-            background: linear-gradient(160deg, #1b1116, #0b0d12);
+            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.25) 0%, #0d1017 100%);
             border: 1px solid var(--panel-border);
             border-left: none;
-            color: var(--accent-main);
+            color: var(--accent-light);
             padding: 13px 8px;
-            border-radius: 0 10px 10px 0;
+            border-radius: 0 12px 12px 0;
             cursor: pointer;
             font-family: 'Teko', sans-serif;
             font-size: 16px;
@@ -493,7 +498,7 @@
         }
 
         .sidebar-toggle-btn:hover {
-            background: linear-gradient(160deg, var(--accent-main), #b91c2c);
+            background: linear-gradient(160deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
             color: #fff;
             box-shadow: 5px 0 24px rgba(var(--accent-rgb), 0.65);
             transform: translateX(3px);
@@ -505,7 +510,7 @@
 
         .sidebar-toggle-btn.appearance-btn {
             top: 132px;
-            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.25) 0%, #0d1017 100%);
+            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.28) 0%, #0d1017 100%);
             border-color: var(--accent-main);
             border-left: none;
             color: var(--text-main);
@@ -519,7 +524,7 @@
         }
 
         .sidebar-toggle-btn.appearance-btn:hover {
-            background: linear-gradient(160deg, var(--accent-main), #b91c2c);
+            background: linear-gradient(160deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
             color: #fff;
             transform: translateX(4px);
             box-shadow: 5px 0 24px rgba(var(--accent-rgb), 0.65);
@@ -527,22 +532,22 @@
 
         #appearance-sidebar {
             border-right: 2px solid var(--accent-main);
-            background: linear-gradient(165deg, rgba(var(--accent-rgb), 0.12) 0%, var(--panel-bg) 35%);
+            background: linear-gradient(165deg, rgba(var(--accent-rgb), 0.14) 0%, var(--panel-bg) 38%);
         }
 
         .style-tiles-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 7px;
         }
 
         .style-tile {
             position: relative;
             overflow: hidden;
-            background: var(--input-bg);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), var(--input-bg));
             border: 1px solid var(--panel-border);
-            border-radius: 8px;
-            padding: 8px 4px;
+            border-radius: 10px;
+            padding: 9px 5px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -550,10 +555,28 @@
             gap: 4px;
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             color: var(--text-dim);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .style-tile::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -135%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.45s ease;
+            pointer-events: none;
+        }
+
+        .style-tile:hover::after {
+            left: 150%;
         }
 
         .style-tile .tile-ico {
-            font-size: 17px;
+            font-size: 18px;
             transition: transform 0.22s ease;
         }
 
@@ -561,18 +584,18 @@
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
         .style-tile:hover {
             border-color: var(--accent-light);
             color: var(--text-main);
             transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.32);
+            box-shadow: 0 5px 16px rgba(var(--accent-rgb), 0.35);
         }
 
         .style-tile:hover .tile-ico {
-            transform: scale(1.15);
+            transform: scale(1.16);
         }
 
         .style-tile:active {
@@ -580,16 +603,16 @@
         }
 
         .style-tile.active {
-            background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.14));
+            background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.36), rgba(var(--accent-rgb), 0.14));
             border-color: var(--accent-main);
             color: #fff;
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.5);
+            box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .bg-pills-list {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .bg-pill {
@@ -598,12 +621,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--input-bg);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), var(--input-bg));
             border: 1px solid var(--panel-border);
-            border-radius: 8px;
-            padding: 7px 10px;
+            border-radius: 9px;
+            padding: 8px 11px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-dim);
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -613,7 +636,7 @@
             border-color: var(--accent-light);
             color: var(--text-main);
             transform: translateX(3px);
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.28);
+            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.3);
         }
 
         .bg-pill:active {
@@ -621,10 +644,10 @@
         }
 
         .bg-pill.active {
-            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-rgb), 0.1));
+            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.1));
             border-color: var(--accent-main);
             color: #fff;
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.38);
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.42);
         }
 
         .bg-pill .bg-dot {
@@ -647,7 +670,7 @@
             width: 31px;
             height: 31px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.22);
             cursor: pointer;
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
@@ -655,7 +678,7 @@
 
         .color-swatch:hover {
             transform: scale(1.16);
-            box-shadow: 0 0 12px currentColor;
+            box-shadow: 0 0 14px currentColor;
         }
 
         .color-swatch:active {
@@ -683,7 +706,7 @@
             border-top: 1px solid var(--panel-border);
             border-left: 2px solid var(--accent-main);
             border-bottom: 1px solid var(--panel-border);
-            border-radius: 10px 0 0 10px;
+            border-radius: 12px 0 0 12px;
             padding: 16px;
             box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.8);
             z-index: 205;
@@ -701,12 +724,12 @@
             left: -44px;
             top: 20px;
             width: 44px;
-            background: linear-gradient(200deg, rgba(var(--accent-rgb), 0.25) 0%, #0d1017 100%);
+            background: linear-gradient(200deg, rgba(var(--accent-rgb), 0.28) 0%, #0d1017 100%);
             border: 1px solid var(--accent-main);
             border-right: none;
             color: var(--text-main);
             padding: 14px 8px;
-            border-radius: 10px 0 0 10px;
+            border-radius: 12px 0 0 12px;
             cursor: pointer;
             font-family: 'Teko', sans-serif;
             font-size: 16px;
@@ -728,7 +751,7 @@
         }
 
         .guide-toggle-btn:hover {
-            background: linear-gradient(200deg, var(--accent-main), #b91c2c);
+            background: linear-gradient(200deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
             color: #fff;
             box-shadow: -5px 0 24px rgba(var(--accent-rgb), 0.65);
             transform: translateX(-3px);
@@ -762,7 +785,7 @@
             background: rgba(var(--accent-rgb), 0.1);
             border: 1px solid rgba(var(--accent-rgb), 0.3);
             padding: 10px;
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
         .guide-intro strong {
@@ -774,7 +797,7 @@
             border: 1px solid var(--panel-border);
             border-left: 3px solid var(--accent-main);
             padding: 9px 11px;
-            border-radius: 6px;
+            border-radius: 8px;
         }
 
         .guide-step-title {
@@ -873,11 +896,11 @@
             position: relative;
             overflow: hidden;
             width: 100%;
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent-rgb), 0.09));
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.1));
             border: 1px solid var(--accent-main);
             color: #fff;
             padding: 9px 12px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
             font-family: 'Teko', sans-serif;
             font-size: 17px;
@@ -888,30 +911,31 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.2);
+            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.22);
         }
 
-        .sidebar-mode-btn::before {
+        .sidebar-mode-btn::after {
             content: '';
             position: absolute;
             top: 0;
-            left: -120%;
-            width: 80%;
+            left: -135%;
+            width: 75%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            transform: skewX(-20deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            transform: skewX(-22deg);
             transition: left 0.45s ease;
+            pointer-events: none;
         }
 
-        .sidebar-mode-btn:hover::before {
-            left: 140%;
+        .sidebar-mode-btn:hover::after {
+            left: 150%;
         }
 
         .sidebar-mode-btn:hover {
-            background: linear-gradient(135deg, var(--accent-main), #b91c2c);
+            background: linear-gradient(135deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
             color: #fff;
             transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.58);
+            box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.6);
         }
 
         .sidebar-mode-btn:active {
@@ -919,11 +943,11 @@
         }
 
         header {
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14) 0%, var(--panel-bg) 45%, var(--input-bg) 100%);
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.15) 0%, var(--panel-bg) 45%, var(--input-bg) 100%);
             border: 2px solid var(--panel-border);
             border-left: 6px solid var(--accent-main);
             box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 16px 24px;
             display: flex;
             align-items: center;
@@ -952,7 +976,7 @@
             background: var(--input-bg);
             border: 1px solid var(--panel-border);
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1023,9 +1047,9 @@
             backdrop-filter: blur(10px);
             border: 1px solid var(--panel-border);
             border-top: 3px solid var(--accent-main);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 18px rgba(var(--accent-rgb), 0.08);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(var(--accent-rgb), 0.08);
             transition: all 0.35s ease;
             position: relative;
             scroll-margin-top: 90px;
@@ -1081,7 +1105,7 @@
             border: 1px solid var(--panel-border);
             color: var(--text-main);
             padding: 10px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 15px;
             font-weight: 700;
             outline: none;
@@ -1121,7 +1145,7 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--panel-border);
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             max-height: 420px;
             overflow-y: auto;
             box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.4);
@@ -1132,7 +1156,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            border-radius: 8px;
+            border-radius: 10px;
             pointer-events: none;
             box-shadow: inset 0 0 8px var(--panel-border);
             transition: box-shadow 0.3s ease;
@@ -1165,28 +1189,30 @@
         }
 
         .radio-card {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: 10px;
-            background: var(--input-bg);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), var(--input-bg));
             border: 1px solid var(--panel-border);
             padding: 10px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .radio-card:hover {
-            border-color: var(--accent-main);
-            background: rgba(var(--accent-rgb), 0.1);
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.28);
+            border-color: var(--accent-light);
+            background: rgba(var(--accent-rgb), 0.11);
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.3);
             transform: translateX(3px);
         }
 
         .radio-card.selected {
             border-color: var(--accent-main);
-            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent-rgb), 0.08));
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.42), inset 0 0 10px rgba(var(--accent-rgb), 0.18);
+            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.08));
+            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.45), inset 0 0 10px rgba(var(--accent-rgb), 0.18);
         }
 
         .radio-card input[type="radio"] {
@@ -1231,8 +1257,8 @@
             overflow-y: auto;
             z-index: 100;
             display: none;
-            border-radius: 0 0 6px 6px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.85), 0 0 16px rgba(var(--accent-rgb), 0.2);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85), 0 0 16px rgba(var(--accent-rgb), 0.2);
         }
 
         .suggestion-item {
@@ -1258,22 +1284,41 @@
         }
 
         .checkbox-card {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--input-bg);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), var(--input-bg));
             border: 1px solid var(--panel-border);
             padding: 12px 14px;
-            border-radius: 6px;
+            border-radius: 8px;
             margin-bottom: 12px;
             cursor: pointer;
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        .checkbox-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -135%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.45s ease;
+            pointer-events: none;
+        }
+
+        .checkbox-card:hover::after {
+            left: 150%;
+        }
+
         .checkbox-card:hover {
-            border-color: var(--accent-main);
-            background: rgba(var(--accent-rgb), 0.08);
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.28);
+            border-color: var(--accent-light);
+            background: rgba(var(--accent-rgb), 0.1);
+            box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.32);
             transform: translateY(-1px);
         }
 
@@ -1304,20 +1349,21 @@
             align-items: center;
             justify-content: space-between;
             padding: 10px 12px;
-            background: var(--input-bg);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), var(--input-bg));
             border: 1px solid var(--panel-border);
             border-left: 3px solid var(--accent-main);
-            border-radius: 6px;
+            border-radius: 8px;
             margin-bottom: 8px;
             gap: 10px;
-            transition: all 0.22s ease;
+            transition: all 0.2s ease;
             position: relative;
             overflow: hidden;
         }
 
         .item-row:hover {
             border-left-color: var(--accent-light);
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.18);
+            border-color: rgba(var(--accent-rgb), 0.55);
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.22);
         }
 
         .item-details {
@@ -1358,12 +1404,12 @@
         .qty-btn {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.08));
+            background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-rgb), 0.1));
             border: 1px solid var(--accent-main);
             color: #fff;
             width: 32px;
             height: 38px;
-            border-radius: 7px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
             font-size: 17px;
@@ -1371,19 +1417,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.25);
+            box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.28);
         }
 
         .qty-btn:hover {
-            background: linear-gradient(180deg, var(--accent-main), #be123c);
+            background: linear-gradient(180deg, var(--accent-main), rgba(var(--accent-rgb), 0.75));
             border-color: var(--accent-light);
             color: #fff;
             transform: translateY(-1px) scale(1.07);
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.65);
+            box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.7);
         }
 
         .qty-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.93);
         }
 
         .qty-input {
@@ -1401,7 +1447,7 @@
             font-size: 10px;
             font-weight: 700;
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: 5px;
             margin-top: 4px;
             display: inline-block;
             width: fit-content;
@@ -1417,32 +1463,32 @@
 
         .badge-discount {
             color: var(--accent-light);
-            background: rgba(var(--accent-rgb), 0.12);
+            background: rgba(var(--accent-rgb), 0.14);
             border: 1px solid var(--accent-main);
         }
 
         .btn-copy {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.28), rgba(var(--accent-rgb), 0.12));
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.14));
             border: 1px solid var(--accent-main);
             color: #fff;
             padding: 3px 9px;
             font-size: 10px;
-            border-radius: 5px;
+            border-radius: 6px;
             cursor: pointer;
             margin-left: 6px;
             transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             font-family: 'Share Tech Mono', monospace;
             vertical-align: middle;
-            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.3);
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.34);
         }
 
         .btn-copy:hover {
             background: var(--accent-main);
             color: #fff;
-            transform: translateY(-1px) scale(1.04);
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.7);
+            transform: translateY(-1px) scale(1.05);
+            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.72);
         }
 
         .btn-copy:active {
@@ -1479,7 +1525,7 @@
             background: var(--input-bg);
             padding: 8px 16px;
             border: 1px solid var(--panel-border);
-            border-radius: 6px;
+            border-radius: 8px;
             min-width: 160px;
             transition: all 0.35s ease;
         }
@@ -1515,7 +1561,7 @@
             overflow: hidden;
             border: none;
             padding: 11px 20px;
-            border-radius: 7px;
+            border-radius: 8px;
             font-family: 'Teko', sans-serif;
             font-size: 18px;
             letter-spacing: 1.2px;
@@ -1524,20 +1570,21 @@
             transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .btn::before {
+        .btn::after {
             content: '';
             position: absolute;
             top: 0;
-            left: -120%;
-            width: 80%;
+            left: -135%;
+            width: 75%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-            transform: skewX(-20deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-22deg);
             transition: left 0.45s ease;
+            pointer-events: none;
         }
 
-        .btn:hover::before {
-            left: 140%;
+        .btn:hover::after {
+            left: 150%;
         }
 
         .btn:hover {
@@ -1549,29 +1596,29 @@
         }
 
         .btn-reset {
-            background: linear-gradient(135deg, rgba(255, 42, 60, 0.26), rgba(185, 28, 44, 0.12));
+            background: linear-gradient(135deg, rgba(255, 42, 60, 0.28), rgba(185, 28, 44, 0.12));
             border: 1px solid var(--accent-main);
             color: #ff8590;
-            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.24);
+            box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.26);
         }
 
         .btn-reset:hover {
             background: linear-gradient(135deg, var(--accent-main), #be123c);
             color: #fff;
-            box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.65);
+            box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.68);
         }
 
         .btn-action {
-            background: linear-gradient(135deg, rgba(0, 255, 102, 0.22), rgba(0, 200, 83, 0.09));
+            background: linear-gradient(135deg, rgba(0, 255, 102, 0.24), rgba(0, 200, 83, 0.1));
             border: 1px solid var(--neon-green);
             color: var(--neon-green);
-            box-shadow: 0 4px 14px rgba(0, 255, 102, 0.18);
+            box-shadow: 0 4px 14px rgba(0, 255, 102, 0.2);
         }
 
         .btn-action:hover {
             background: var(--neon-green);
             color: #000;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+            box-shadow: 0 0 22px rgba(0, 255, 102, 0.62);
         }
 
         /* =====================================================================
@@ -1815,12 +1862,12 @@
         <button class="sidebar-toggle-btn" id="sidebar-toggle">
             <span>ANALIZA</span>
         </button>
-        
+
         <div class="sidebar-header-box">
             <div class="sidebar-title">📊 Podgląd Live</div>
             <div class="sidebar-badge">AKTYWNY</div>
         </div>
-        
+
         <div class="sidebar-section">
             <div class="sidebar-section-title">
                 <span>Zniżki i Pakiety</span>
@@ -2040,7 +2087,7 @@
             <!-- 1. POJAZD I FULL TUNE -->
             <div class="card" id="sec-vehicle">
                 <div class="card-title">⚙️ 1. Pojazd & Modyfikacje Wizualne</div>
-                
+
                 <div class="form-group">
                     <label for="car-type">Kategoria Pojazdu</label>
                     <select id="car-type">
@@ -2086,12 +2133,12 @@
 
                 <div class="form-group">
                     <label>Wybierz Profil Zniżkowy</label>
-                    
+
                     <div class="radio-cards-container">
                         <!-- LEWA STRONA: ZNIŻKI PRACOWNICY LSC -->
                         <div class="radio-column">
                             <div class="radio-column-title">Pracownicy LSC</div>
-                            
+
                             <label class="radio-card selected" data-value="none">
                                 <input type="radio" name="discount_profile" value="none" checked>
                                 <span class="radio-icon">❌</span>
@@ -2510,7 +2557,7 @@
 
             <div class="stat-box">
                 <span class="label">
-                    Do Zapłaty (Faktura) 
+                    Do Zapłaty (Faktura)
                     <button class="btn-copy" id="btn-copy-invoice" title="Kopiuj kwotę do gry">📋 Kopiuj</button>
                 </span>
                 <span class="value final" id="res-final">0 $</span>
@@ -2537,6 +2584,16 @@
 
         let currentFinalNumeric = 0;
         let selectedVehicle = null;
+        let rafPending = false;
+
+        function scheduleUpdate(persist = true) {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                updateAll(persist);
+            });
+        }
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -2544,9 +2601,7 @@
             toast.className = 'toast';
             toast.innerText = message;
             container.appendChild(toast);
-            setTimeout(() => {
-                toast.remove();
-            }, 3000);
+            setTimeout(() => toast.remove(), 3000);
         }
 
         function scrollToSection(id, btnEl) {
@@ -2576,29 +2631,32 @@
         function initSnowfall() {
             const snowContainer = document.getElementById('snow-container');
             if (!snowContainer) return;
-            const flakesCount = 34;
+            const isMobile = window.innerWidth < 768;
+            const flakesCount = isMobile ? 16 : 28;
             const glyphs = ['❄', '❅', '•'];
+            const fragment = document.createDocumentFragment();
 
             for (let i = 0; i < flakesCount; i++) {
                 const flake = document.createElement('span');
                 flake.className = 'snowflake';
                 flake.innerText = glyphs[i % glyphs.length];
-                const left = Math.random() * 100;
-                const size = 10 + Math.random() * 10;
-                const duration = 8 + Math.random() * 10;
-                const delay = -Math.random() * 12;
-                const drift = (Math.random() * 40 - 20).toFixed(1) + 'px';
-                const opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+                const left = (Math.random() * 100).toFixed(1);
+                const size = (10 + Math.random() * 9).toFixed(1);
+                const duration = (8.5 + Math.random() * 9.5).toFixed(1);
+                const delay = (-Math.random() * 12).toFixed(1);
+                const drift = (Math.random() * 36 - 18).toFixed(1) + 'px';
+                const opacity = (0.35 + Math.random() * 0.5).toFixed(2);
 
                 flake.style.left = `${left}%`;
                 flake.style.fontSize = `${size}px`;
-                flake.style.animationDuration = `${duration}s`;
-                flake.style.animationDelay = `${delay}s`;
+                flake.style.setProperty('--dur', `${duration}s`);
+                flake.style.setProperty('--delay', `${delay}s`);
                 flake.style.setProperty('--drift', drift);
                 flake.style.opacity = opacity;
 
-                snowContainer.appendChild(flake);
+                fragment.appendChild(flake);
             }
+            snowContainer.appendChild(fragment);
         }
         initSnowfall();
 
@@ -2925,8 +2983,9 @@
             guideSidebar.classList.toggle('collapsed');
         });
 
+        const numberFormatter = new Intl.NumberFormat('pl-PL');
         function fmt(num) {
-            return Math.round(num || 0).toLocaleString('pl-PL').replace(/,/g, ' ') + ' $';
+            return numberFormatter.format(Math.round(num || 0)).replace(/,/g, ' ') + ' $';
         }
 
         function getVal(id) {
@@ -2939,11 +2998,10 @@
         function adjustQty(id, delta) {
             const el = document.getElementById(id);
             if (!el) return;
-            let val = parseInt(el.value) || 0;
+            let val = parseInt(el.value, 10) || 0;
             val = Math.max(0, val + delta);
             el.value = val;
-            updateAll();
-            saveState();
+            scheduleUpdate(true);
         }
 
         function setupAutocomplete() {
@@ -2955,8 +3013,7 @@
                 if (!query) {
                     selectedVehicle = null;
                     suggestionsBox.style.display = 'none';
-                    updateAll();
-                    saveState();
+                    scheduleUpdate(true);
                     return;
                 }
 
@@ -2971,18 +3028,13 @@
                     suggestionsBox.style.display = 'block';
 
                     const exact = matches.find(m => m.name.toLowerCase() === query);
-                    if (exact) {
-                        selectedVehicle = exact;
-                    } else {
-                        selectedVehicle = null;
-                    }
+                    selectedVehicle = exact || null;
                 } else {
                     suggestionsBox.innerHTML = `<div class="suggestion-item" style="color: var(--neon-red); cursor: default;">Brak pojazdu w bazie. Sprawdź pisownię.</div>`;
                     suggestionsBox.style.display = 'block';
                     selectedVehicle = null;
                 }
-                updateAll();
-                saveState();
+                scheduleUpdate(true);
             });
 
             suggestionsBox.addEventListener('click', (e) => {
@@ -2994,8 +3046,7 @@
                     selectedVehicle = found;
                     input.value = found.name;
                     suggestionsBox.style.display = 'none';
-                    updateAll();
-                    saveState();
+                    scheduleUpdate(true);
                     showToast(`Wybrano pojazd: ${found.name}`);
                 }
             });
@@ -3013,8 +3064,7 @@
                 radioCards.forEach(c => c.classList.remove('selected'));
                 const card = radio.closest('.radio-card');
                 card.classList.add('selected');
-                updateAll();
-                saveState();
+                scheduleUpdate(true);
                 showToast(`Aktywowano zniżkę: ${card.querySelector('.radio-title').innerText}`);
             });
         });
@@ -3071,14 +3121,14 @@
                         if (el) el.value = val;
                     }
                 }
-            } catch(e) { console.error(e); }
+            } catch (e) { console.error(e); }
         }
 
         function getHistory() {
             try {
                 const h = localStorage.getItem('lsc_history');
                 return h ? JSON.parse(h) : [];
-            } catch(e) { return []; }
+            } catch (e) { return []; }
         }
 
         function saveCurrentOrder() {
@@ -3086,12 +3136,12 @@
             const profit = document.getElementById('res-pocket').innerText;
             const carTypeSelect = document.getElementById('car-type');
             let carName = carTypeSelect.options[carTypeSelect.selectedIndex].text;
-            
+
             if (carTypeSelect.value === 'standard') {
                 const modelInputVal = document.getElementById('car-model-input').value.trim();
                 carName = modelInputVal ? modelInputVal : 'Nie wybrano modelu';
             }
-            
+
             const dateStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
             const order = {
@@ -3168,7 +3218,7 @@
             return 75000;
         }
 
-        function updateAll() {
+        function updateAll(persist = true) {
             const carType = document.getElementById('car-type').value;
             const carModelGroup = document.getElementById('car-model-group');
             const carModelInput = document.getElementById('car-model-input');
@@ -3394,18 +3444,10 @@
                 + packCost;
 
             const enginesTotalCost = (v6 * unitV6) + (v8 * unitV8) + (v10 * unitV10);
-            
             const cashOnlyTotal = (nitro * 2875000) + (susp * 8000000);
 
-            let ftDiscountVal = 0;
-            let ftEffectiveDiscountRate = 0;
-
-            if (ftCouponDisc > 0) {
-                ftEffectiveDiscountRate = ftCouponDisc; 
-            } else {
-                ftEffectiveDiscountRate = activeMainDiscount; 
-            }
-            ftDiscountVal = activeFtCost * ftEffectiveDiscountRate;
+            let ftEffectiveDiscountRate = ftCouponDisc > 0 ? ftCouponDisc : activeMainDiscount;
+            const ftDiscountVal = activeFtCost * ftEffectiveDiscountRate;
             const finalFtCost = activeFtCost - ftDiscountVal;
 
             const discountVal = (totalVisCost + (brakes * 1500000) + (drift * 150050)) * activeMainDiscount;
@@ -3418,16 +3460,14 @@
             const totalDiscountSum = discountVal + ftDiscountVal + ((v6 * baseV6 + v8 * baseV8 + v10 * baseV10) - enginesTotalCost);
 
             const fixedNitroSuspProfit = (nitro * 475000) + (susp * 300000);
-            
             const otherProductsTotalInvoice = discountableBase + finalFtCost + enginesTotalCost;
             const percentageProfit = otherProductsTotalInvoice * 0.05;
-
             const totalProfit = fixedNitroSuspProfit + percentageProfit;
 
             document.getElementById('sb-gen-disc').innerText = `${Math.round(activeMainDiscount * 100)}%`;
             document.getElementById('sb-eng-disc').innerText = `${Math.round(activeEngineDiscount * 100)}%`;
             document.getElementById('sb-ft-disc').innerText = ftCouponDisc > 0 ? `-${Math.round(ftCouponDisc * 100)}%` : 'Brak';
-            
+
             document.getElementById('sb-ft-val').innerText = fmt(activeFtCost);
             document.getElementById('sb-vis-val').innerText = fmt(totalVisCost);
             document.getElementById('sb-tech-val').innerText = fmt(enginesTotalCost + (brakes * 1500000) + (drift * 150050) + cashOnlyTotal);
@@ -3445,18 +3485,14 @@
             document.getElementById('nav-final-badge').innerText = fmt(finalInvoice);
             document.getElementById('nav-profit-badge').innerText = fmt(totalProfit);
 
-            saveState();
+            if (persist) saveState();
         }
 
-        document.getElementById('car-type').addEventListener('change', () => {
-            updateAll();
-            saveState();
-        });
+        document.getElementById('car-type').addEventListener('change', () => scheduleUpdate(true));
 
         document.querySelectorAll('input, select').forEach(element => {
             if (element.id !== 'car-type' && element.id !== 'car-model-input' && element.name !== 'discount_profile') {
-                element.addEventListener('input', updateAll);
-                element.addEventListener('change', updateAll);
+                element.addEventListener('input', () => scheduleUpdate(true));
             }
         });
 
@@ -3470,14 +3506,14 @@
             document.querySelectorAll('.qty-input').forEach(i => i.value = 0);
             setDiscountSelection('none');
             document.getElementById('ft-coupon-select').value = '0';
-            updateAll();
+            updateAll(false);
             showToast('Zresetowano ustawienia kalkulatora.');
         });
 
         setupAutocomplete();
         loadState();
         renderHistory();
-        updateAll();
+        updateAll(false);
     </script>
 </body>
 </html>
