@@ -18,7 +18,7 @@
             --input-bg: rgba(7, 10, 17, 0.88);
             --panel-border: rgba(255, 42, 60, 0.34);
             --text-main: #f4f7fb;
-            --text-dim: #9aa7bd;
+            --text-dim: #b4c0d4;
             --bg-image: url('tlo-ls.jpg');
             --bg-overlay: radial-gradient(circle at 50% 25%, rgba(12, 22, 42, 0.42) 0%, rgba(5, 8, 15, 0.86) 100%);
         }
@@ -925,11 +925,11 @@
             box-shadow: 0 0 10px rgba(255, 51, 51, 0.4) !important;
         }
 
-        /* --- GLASS MENU Z NEONEM DLA ZNIŻEK --- */
+        /* --- POPRAWIONA WIDOCZNOŚĆ ZNIŻEK I RABATÓW --- */
         .radio-cards-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
             margin-top: 10px;
         }
 
@@ -943,108 +943,160 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            background: rgba(8, 11, 18, 0.58);
+            min-width: 0;
+            background: rgba(8, 12, 22, 0.86);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--panel-border);
+            border: 1px solid rgba(var(--accent-rgb), 0.45);
             padding: 12px;
             border-radius: 10px;
-            max-height: 420px;
+            max-height: 440px;
             overflow-y: auto;
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.4);
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-main) rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45), 0 4px 20px rgba(0, 0, 0, 0.45);
             position: relative;
         }
 
-        .radio-column::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 10px;
-            pointer-events: none;
-            box-shadow: inset 0 0 8px var(--panel-border);
-            transition: box-shadow 0.3s ease;
+        .radio-column::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .radio-column::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+        }
+
+        .radio-column::-webkit-scrollbar-thumb {
+            background: var(--accent-main);
+            border-radius: 6px;
         }
 
         .radio-column-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(var(--accent-rgb), 0.16);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid rgba(var(--accent-rgb), 0.45);
+            padding: 6px 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: -12px;
+            z-index: 4;
+            backdrop-filter: blur(8px);
+        }
+
+        .sub-column-title {
             font-size: 11px;
             font-weight: 700;
             color: var(--accent-light);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-bottom: 6px;
-            border-bottom: 1px dashed var(--panel-border);
-            padding-bottom: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .sub-column-title {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--accent-main);
-            text-transform: uppercase;
             letter-spacing: 1px;
-            margin-top: 10px;
-            margin-bottom: 4px;
-            border-bottom: 1px dashed var(--panel-border);
-            padding-bottom: 4px;
+            margin-top: 8px;
+            margin-bottom: 2px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+            padding: 4px 4px 5px;
         }
 
         .radio-card {
             position: relative;
-            overflow: hidden;
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), var(--input-bg));
-            border: 1px solid var(--panel-border);
-            padding: 10px 12px;
+            gap: 9px;
+            min-width: 0;
+            background: rgba(16, 21, 35, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 9px 11px;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .radio-card:hover {
             border-color: var(--accent-light);
-            background: rgba(var(--accent-rgb), 0.11);
-            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.3);
-            transform: translateX(3px);
+            background: rgba(var(--accent-rgb), 0.18);
+            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.32);
+            transform: translateX(2px);
         }
 
         .radio-card.selected {
             border-color: var(--accent-main);
-            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.08));
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.45), inset 0 0 10px rgba(var(--accent-rgb), 0.18);
+            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.32), rgba(18, 24, 40, 0.96));
+            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.48), inset 0 0 10px rgba(var(--accent-rgb), 0.2);
         }
 
         .radio-card input[type="radio"] {
             accent-color: var(--accent-main);
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
             cursor: pointer;
         }
 
         .radio-icon {
-            font-size: 18px;
+            font-size: 17px;
+            flex-shrink: 0;
+            line-height: 1;
         }
 
         .radio-info {
             display: flex;
             flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
         }
 
         .radio-title {
             font-size: 12px;
             font-weight: 700;
-            color: var(--text-main);
+            color: #ffffff;
             text-transform: uppercase;
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
         }
 
         .radio-desc {
-            font-size: 10px;
-            color: var(--text-dim);
+            font-size: 10.5px;
+            color: #d6dfef;
             font-family: 'Share Tech Mono', monospace;
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        body.light-theme .radio-column {
+            background: rgba(241, 245, 249, 0.94);
+        }
+
+        body.light-theme .radio-column-title {
+            color: #0f172a;
+        }
+
+        body.light-theme .radio-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(15, 23, 42, 0.16);
+        }
+
+        body.light-theme .radio-card.selected {
+            background: rgba(var(--accent-rgb), 0.16);
+        }
+
+        body.light-theme .radio-title {
+            color: #0f172a;
+            text-shadow: none;
+        }
+
+        body.light-theme .radio-desc {
+            color: #334155;
         }
 
         /* --- AUTOCOMPLETE SUGGESTIONS BOX --- */
