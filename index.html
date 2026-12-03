@@ -3,84 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYSTEM ZLECEŃ - LOS SANTOS CUSTOMS</title>
-
-    <!-- DISCORD / OPEN GRAPH EMBED -->
-    <meta name="theme-color" content="#ff2a3c">
-    <meta property="og:site_name" content="LOS SANTOS CUSTOMS // OSLORP">
-    <meta property="og:title" content="🎄 System Zleceń & Kalkulator Faktur LSC">
-    <meta property="og:description" content="Oficjalny kalkulator wycen tuningu mechanicznego, wizualnego, serwisu oraz zniżek pracowniczych i frakcyjnych.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://vxnekxy.github.io/lsc.OSLORP.Faktury-botby.keshy/logo.png">
-
+    <title>LSC OSLORP // System Zleceń (Winter Edition)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Share+Tech+Mono&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&family=Teko:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- MOTYWY / PALETY KOLORÓW --- */
         :root {
-            --bg-dark: #0b0d12;
-            --panel-bg: rgba(16, 19, 26, 0.92);
-            --panel-border: rgba(255, 42, 60, 0.35);
             --accent-main: #ff2a3c;
-            --accent-light: #ff7582;
+            --accent-light: #ff7a85;
             --accent-rgb: 255, 42, 60;
             --neon-green: #00ff66;
             --neon-red: #ff3333;
-            --text-main: #e2e8f0;
-            --text-dim: #94a3b8;
-            --input-bg: #07090c;
+            --panel-bg: rgba(11, 14, 23, 0.84);
+            --input-bg: rgba(7, 10, 17, 0.88);
+            --panel-border: rgba(255, 42, 60, 0.34);
+            --text-main: #f4f7fb;
+            --text-dim: #9aa7bd;
+            --bg-image: url('tlo-ls.jpg');
+            --bg-overlay: radial-gradient(circle at 50% 25%, rgba(12, 22, 42, 0.42) 0%, rgba(5, 8, 15, 0.86) 100%);
         }
 
-        [data-theme="xmas"] {
-            --panel-border: rgba(255, 42, 60, 0.42);
+        /* --- MOTYWY KOLORYSTYCZNE --- */
+        body[data-theme="xmas"] {
             --accent-main: #ff2a3c;
-            --accent-light: #ff8590;
+            --accent-light: #ff7a85;
             --accent-rgb: 255, 42, 60;
+            --panel-border: rgba(255, 42, 60, 0.36);
         }
 
-        [data-theme="amber"] {
-            --panel-border: rgba(255, 107, 0, 0.35);
-            --accent-main: #ff6b00;
-            --accent-light: #ffaa00;
-            --accent-rgb: 255, 107, 0;
-        }
-
-        [data-theme="blue"] {
-            --panel-border: rgba(0, 229, 255, 0.35);
-            --accent-main: #00e5ff;
-            --accent-light: #70f3ff;
-            --accent-rgb: 0, 229, 255;
-        }
-
-        [data-theme="green"] {
-            --panel-border: rgba(0, 255, 102, 0.35);
-            --accent-main: #00ff66;
-            --accent-light: #73ffab;
-            --accent-rgb: 0, 255, 102;
-        }
-
-        [data-theme="pink"] {
-            --panel-border: rgba(255, 0, 127, 0.35);
-            --accent-main: #ff007f;
-            --accent-light: #ff66b2;
-            --accent-rgb: 255, 0, 127;
-        }
-
-        [data-theme="purple"] {
-            --panel-border: rgba(189, 0, 255, 0.4);
+        body[data-theme="purple"] {
             --accent-main: #bd00ff;
-            --accent-light: #d666ff;
+            --accent-light: #e07aff;
             --accent-rgb: 189, 0, 255;
+            --panel-border: rgba(189, 0, 255, 0.36);
         }
 
+        body[data-theme="amber"] {
+            --accent-main: #ff7b00;
+            --accent-light: #ffb766;
+            --accent-rgb: 255, 123, 0;
+            --panel-border: rgba(255, 123, 0, 0.36);
+        }
+
+        body[data-theme="blue"] {
+            --accent-main: #00e5ff;
+            --accent-light: #80f2ff;
+            --accent-rgb: 0, 229, 255;
+            --panel-border: rgba(0, 229, 255, 0.36);
+        }
+
+        body[data-theme="green"] {
+            --accent-main: #00ff66;
+            --accent-light: #80ffb3;
+            --accent-rgb: 0, 255, 102;
+            --panel-border: rgba(0, 255, 102, 0.36);
+        }
+
+        body[data-theme="pink"] {
+            --accent-main: #ff007f;
+            --accent-light: #ff7abf;
+            --accent-rgb: 255, 0, 127;
+            --panel-border: rgba(255, 0, 127, 0.36);
+        }
+
+        /* --- TŁA & KLIMAT --- */
+        body[data-bg="vinewood"] {
+            --bg-overlay: radial-gradient(circle at 50% 25%, rgba(12, 22, 42, 0.38) 0%, rgba(5, 8, 15, 0.84) 100%);
+        }
+
+        body[data-bg="nightcity"] {
+            --bg-overlay: linear-gradient(135deg, rgba(42, 18, 6, 0.72) 0%, rgba(10, 8, 12, 0.88) 100%);
+        }
+
+        body[data-bg="vicecity"] {
+            --bg-overlay: linear-gradient(135deg, rgba(48, 8, 38, 0.72) 0%, rgba(8, 10, 26, 0.88) 100%);
+        }
+
+        body[data-bg="cybertokyo"] {
+            --bg-overlay: linear-gradient(135deg, rgba(5, 32, 46, 0.72) 0%, rgba(6, 10, 20, 0.88) 100%);
+        }
+
+        body[data-bg="magicviolet"] {
+            --bg-overlay: linear-gradient(135deg, rgba(32, 10, 52, 0.74) 0%, rgba(7, 8, 18, 0.88) 100%);
+        }
+
+        /* --- TRYB JASNY --- */
         body.light-theme {
-            --bg-dark: #cbd5e1;
-            --panel-bg: rgba(248, 250, 252, 0.94);
-            --panel-border: rgba(15, 23, 42, 0.18);
+            --panel-bg: rgba(248, 250, 252, 0.88);
+            --input-bg: rgba(255, 255, 255, 0.92);
             --text-main: #0f172a;
             --text-dim: #475569;
-            --input-bg: #e2e8f0;
+            --bg-overlay: radial-gradient(circle at 50% 25%, rgba(226, 232, 240, 0.65) 0%, rgba(203, 213, 225, 0.88) 100%);
+        }
+
+        body.light-theme .qty-input {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        body.light-theme .footer-summary {
+            background: rgba(248, 250, 252, 0.94);
         }
 
         * {
@@ -88,290 +110,245 @@
             margin: 0;
             padding: 0;
             font-family: 'Chakra Petch', sans-serif;
-            user-select: none;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-size: 32px 32px, 32px 32px, 100% 100%, cover;
-            background-position: center;
-            background-blend-mode: normal;
+            background-color: #060911;
+            background-image: var(--bg-overlay), var(--bg-image), linear-gradient(180deg, #0b162c 0%, #050811 100%);
+            background-size: cover;
+            background-position: center center;
             background-attachment: fixed;
             color: var(--text-main);
-            padding: 34px 20px 180px 20px;
             min-height: 100vh;
-            transition: background 0.4s ease, color 0.3s ease;
+            padding: 26px 16px 135px;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* --- DEDYKOWANE MOTYWY TŁA (OSOBNE ŚWIĄTECZNE TŁO) --- */
-        body[data-bg="xmas"],
-        body[data-bg="default"] {
-            background-image:
-                radial-gradient(circle at 18% 12%, rgba(255, 42, 60, 0.24) 0%, transparent 42%),
-                radial-gradient(circle at 82% 18%, rgba(0, 255, 136, 0.18) 0%, transparent 45%),
-                linear-gradient(180deg, rgba(10, 24, 18, 0.72) 0%, rgba(24, 10, 14, 0.78) 55%, rgba(7, 10, 14, 0.92) 100%),
-                url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=2560&auto=format&fit=crop');
+        /* --- ZIMOWA WINIETA --- */
+        .winter-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow: inset 0 0 85px rgba(135, 220, 255, 0.14);
         }
 
-        body[data-bg="nightcity"] {
-            background-image:
-                linear-gradient(rgba(11, 13, 18, 0.65) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(11, 13, 18, 0.65) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.16) 0%, transparent 70%),
-                url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=2560&auto=format&fit=crop');
-        }
-
-        body[data-bg="vicecity"] {
-            background-image:
-                linear-gradient(rgba(255, 0, 127, 0.14) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.12) 1px, transparent 1px),
-                linear-gradient(180deg, rgba(38, 6, 46, 0.65) 0%, rgba(11, 13, 24, 0.85) 100%),
-                url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=2560&auto=format&fit=crop');
-        }
-
-        body[data-bg="cybertokyo"] {
-            background-image:
-                linear-gradient(rgba(0, 229, 255, 0.10) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.10) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.18) 0%, rgba(7, 13, 24, 0.85) 85%),
-                url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=2560&auto=format&fit=crop');
-        }
-
-        body[data-bg="magicviolet"] {
-            background-image:
-                linear-gradient(rgba(189, 0, 255, 0.12) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(189, 0, 255, 0.12) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(189, 0, 255, 0.22) 0%, rgba(11, 9, 20, 0.85) 85%),
-                url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2560&auto=format&fit=crop');
-        }
-
-        /* --- LAMPKI ŚWIĄTECZNE NA GÓRZE --- */
+        /* --- ŚWIĄTECZNE LAMPKI NA GÓRZE --- */
         .xmas-lights-bar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 26px;
-            z-index: 250;
-            pointer-events: none;
+            height: 18px;
             display: flex;
             justify-content: space-around;
             align-items: flex-start;
-            padding: 0 12px;
-            background: linear-gradient(180deg, rgba(6, 8, 12, 0.88) 0%, transparent 100%);
-        }
-
-        .xmas-lights-bar::before {
-            content: '';
-            position: absolute;
-            top: 4px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: repeating-linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0.14) 0px,
-                rgba(255, 255, 255, 0.14) 18px,
-                transparent 18px,
-                transparent 24px
-            );
+            pointer-events: none;
+            z-index: 120;
+            border-top: 2px solid rgba(255, 255, 255, 0.14);
         }
 
         .xmas-bulb {
-            width: 10px;
-            height: 15px;
-            border-radius: 50% 50% 45% 45%;
-            margin-top: 3px;
-            position: relative;
-            will-change: opacity, transform;
-            animation: bulbBlink 1.8s infinite alternate ease-in-out;
-        }
-
-        .xmas-bulb::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: 2px;
-            width: 6px;
-            height: 4px;
-            background: #222;
-            border-radius: 2px 2px 0 0;
+            width: 9px;
+            height: 13px;
+            border-radius: 50% 50% 55% 55%;
+            margin-top: 1px;
+            animation: bulbGlow 1.8s infinite alternate ease-in-out;
         }
 
         .xmas-bulb.red {
             background: #ff2a3c;
-            box-shadow: 0 0 12px #ff2a3c, 0 4px 16px rgba(255, 42, 60, 0.75);
-            animation-delay: 0s;
+            box-shadow: 0 2px 12px #ff2a3c;
         }
 
         .xmas-bulb.gold {
             background: #ffd166;
-            box-shadow: 0 0 12px #ffd166, 0 4px 16px rgba(255, 209, 102, 0.75);
+            box-shadow: 0 2px 12px #ffd166;
             animation-delay: 0.45s;
         }
 
         .xmas-bulb.green {
-            background: #00ff88;
-            box-shadow: 0 0 12px #00ff88, 0 4px 16px rgba(0, 255, 136, 0.75);
+            background: #00ff66;
+            box-shadow: 0 2px 12px #00ff66;
             animation-delay: 0.9s;
         }
 
         .xmas-bulb.ice {
             background: #70f3ff;
-            box-shadow: 0 0 12px #70f3ff, 0 4px 16px rgba(112, 243, 255, 0.75);
+            box-shadow: 0 2px 12px #70f3ff;
             animation-delay: 1.35s;
         }
 
-        @keyframes bulbBlink {
-            0% { opacity: 0.45; transform: scale(0.94); }
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: scale(0.92); }
             100% { opacity: 1; transform: scale(1.08); }
         }
 
-        /* --- PADAJĄCY ŚNIEG (GPU TRANSFORM ONLY) --- */
+        /* --- PADAJĄCY ŚNIEG --- */
         #snow-container {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 50;
+            z-index: 3;
             overflow: hidden;
+            transition: opacity 0.35s ease;
+        }
+
+        body.snow-off #snow-container {
+            opacity: 0;
+            visibility: hidden;
         }
 
         .snowflake {
             position: absolute;
-            top: -20px;
-            color: #fff;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
-            pointer-events: none;
+            top: -28px;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(180, 235, 255, 0.85);
+            user-select: none;
             will-change: transform;
-            animation-name: snowFall;
-            animation-duration: var(--dur, 11s);
-            animation-delay: var(--delay, 0s);
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
+            animation: snowfall var(--dur, 10s) linear var(--delay, 0s) infinite;
         }
 
-        @keyframes snowFall {
+        .snowflake.far {
+            filter: blur(0.6px);
+            text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes snowfall {
             0% {
-                transform: translate3d(0, -20px, 0) rotate(0deg);
+                transform: translate3d(0, -30px, 0) rotate(0deg);
             }
             50% {
-                transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
+                transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(180deg);
             }
             100% {
-                transform: translate3d(calc(var(--drift, 18px) * -0.5), 105vh, 0) rotate(360deg);
+                transform: translate3d(calc(var(--drift, 20px) * -0.5), 106vh, 0) rotate(360deg);
             }
+        }
+
+        /* --- TOASTY --- */
+        #toast-container {
+            position: fixed;
+            top: 26px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(11, 14, 23, 0.94);
+            border: 1px solid var(--accent-main);
+            border-left: 4px solid var(--accent-main);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 14px rgba(var(--accent-rgb), 0.35);
+            animation: toastSlideIn 0.25s ease-out;
+        }
+
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateX(25px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .author-watermark {
+            position: fixed;
+            bottom: 92px;
+            right: 16px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            background: rgba(8, 11, 18, 0.72);
+            border: 1px solid var(--panel-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        .author-watermark span {
+            color: var(--accent-light);
+            font-weight: 700;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
             position: relative;
-            z-index: 60;
+            z-index: 10;
         }
 
-        /* =====================================================================
-           ELEGANCKIE, CAŁY CZAS WIDOCZNE MENU NAWIGACYJNE
-           ===================================================================== */
+        /* --- MENU GÓRNE --- */
         .persistent-nav-menu {
             position: sticky;
-            top: 28px;
-            z-index: 180;
-            background: linear-gradient(135deg, rgba(16, 19, 26, 0.92) 0%, rgba(var(--accent-rgb), 0.14) 50%, rgba(16, 19, 26, 0.92) 100%);
-            backdrop-filter: blur(16px) saturate(150%);
-            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            top: 18px;
+            z-index: 95;
+            background: rgba(10, 13, 22, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--panel-border);
-            border-bottom: 2px solid var(--accent-main);
-            border-radius: 12px;
-            padding: 8px 12px;
-            margin-bottom: 22px;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
             flex-wrap: wrap;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(var(--accent-rgb), 0.18);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(var(--accent-rgb), 0.14);
         }
 
         .nav-links-group {
             display: flex;
             align-items: center;
-            gap: 6px;
             flex-wrap: wrap;
+            gap: 6px;
         }
 
         .nav-pill-btn {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-            border: 1px solid rgba(var(--accent-rgb), 0.35);
+            background: var(--input-bg);
+            border: 1px solid var(--panel-border);
             color: var(--text-main);
             padding: 6px 12px;
-            border-radius: 8px;
+            border-radius: 7px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.6px;
             text-transform: uppercase;
+            letter-spacing: 0.6px;
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-pill-btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -130%;
-            width: 75%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-            transform: skewX(-22deg);
-            transition: left 0.45s ease;
-            pointer-events: none;
-        }
-
-        .nav-pill-btn:hover::after {
-            left: 150%;
+            transition: all 0.2s ease;
         }
 
         .nav-pill-btn:hover,
         .nav-pill-btn.active {
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.34), rgba(var(--accent-rgb), 0.14));
+            background: rgba(var(--accent-rgb), 0.24);
             border-color: var(--accent-main);
             color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.48);
-        }
-
-        .nav-pill-btn:active {
-            transform: translateY(0) scale(0.97);
+            box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.35);
         }
 
         .nav-live-strip {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
         }
 
         .nav-mini-stat {
-            background: rgba(7, 9, 12, 0.72);
-            border: 1px solid rgba(var(--accent-rgb), 0.28);
-            border-radius: 7px;
+            background: var(--input-bg);
+            border: 1px solid var(--panel-border);
             padding: 4px 10px;
+            border-radius: 6px;
             color: var(--text-dim);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
         }
 
         .nav-mini-stat strong {
@@ -382,372 +359,195 @@
             color: var(--neon-green);
         }
 
-        /* --- TOAST NOTIFICATIONS --- */
-        #toast-container {
-            position: fixed;
-            top: 34px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            pointer-events: none;
-        }
-
-        .toast {
-            background: rgba(15, 17, 21, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--accent-main);
-            border-left: 4px solid var(--neon-green);
-            color: #fff;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(var(--accent-rgb), 0.25);
-            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
-            pointer-events: auto;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes fadeOut {
-            from { opacity: 1; }
-            to { opacity: 0; transform: translateY(-10px); }
-        }
-
-        /* --- SYGNATURA AUTORA --- */
-        .author-watermark {
-            position: fixed;
-            bottom: 15px;
-            left: 20px;
-            background: var(--panel-bg);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--panel-border);
-            border-left: 3px solid var(--accent-main);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            color: var(--text-dim);
-            z-index: 101;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
-            letter-spacing: 1px;
-        }
-
-        .author-watermark span {
-            color: var(--accent-main);
-            font-weight: 700;
-        }
-
-        /* =====================================================================
-           PANELE BOCZNE: LEWA STRONA (ANALIZA & NOWY STYL WYGLĄDU)
-           ===================================================================== */
+        /* --- PANELE BOCZNE LEWE (ANALIZA + WYGLĄD) --- */
         .sidebar-panel {
             position: fixed;
             left: 0;
-            top: 210px;
-            width: 315px;
-            background: var(--panel-bg);
+            top: 165px;
+            width: 270px;
+            background: rgba(10, 13, 22, 0.94);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-top: 1px solid var(--panel-border);
-            border-right: 1px solid var(--panel-border);
-            border-bottom: 1px solid var(--panel-border);
+            border: 1px solid var(--accent-main);
+            border-left: none;
             border-radius: 0 12px 12px 0;
-            padding: 16px;
-            box-shadow: 10px 10px 40px rgba(0, 0, 0, 0.8);
-            z-index: 200;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 14px;
+            z-index: 150;
+            box-shadow: 6px 0 30px rgba(0, 0, 0, 0.75);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #appearance-sidebar {
+            top: 300px;
         }
 
         .sidebar-panel.collapsed {
-            transform: translateX(-315px);
-        }
-
-        .sidebar-panel:not(.collapsed) {
-            z-index: 215;
+            transform: translateX(-100%);
         }
 
         .sidebar-toggle-btn {
             position: absolute;
-            right: -44px;
-            top: 12px;
-            width: 44px;
-            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.25) 0%, #0d1017 100%);
-            border: 1px solid var(--panel-border);
+            right: -38px;
+            top: 14px;
+            width: 38px;
+            padding: 12px 6px;
+            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.35), rgba(11, 14, 23, 0.95));
+            border: 1px solid var(--accent-main);
             border-left: none;
-            color: var(--accent-light);
-            padding: 13px 8px;
-            border-radius: 0 12px 12px 0;
-            cursor: pointer;
-            font-family: 'Teko', sans-serif;
-            font-size: 16px;
-            letter-spacing: 2px;
-            writing-mode: vertical-lr;
+            border-radius: 0 10px 10px 0;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            writing-mode: vertical-rl;
             text-orientation: mixed;
-            box-shadow: 5px 4px 16px rgba(0, 0, 0, 0.6);
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
+            box-shadow: 4px 0 16px rgba(var(--accent-rgb), 0.3);
+            transition: all 0.2s ease;
         }
 
         .sidebar-toggle-btn:hover {
             background: linear-gradient(160deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
-            color: #fff;
-            box-shadow: 5px 0 24px rgba(var(--accent-rgb), 0.65);
             transform: translateX(3px);
-        }
-
-        .sidebar-toggle-btn:active {
-            transform: translateX(1px) scale(0.96);
-        }
-
-        .sidebar-toggle-btn.appearance-btn {
-            top: 132px;
-            background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.28) 0%, #0d1017 100%);
-            border-color: var(--accent-main);
-            border-left: none;
-            color: var(--text-main);
-            box-shadow: 4px 4px 20px rgba(var(--accent-rgb), 0.32);
-        }
-
-        .sidebar-toggle-btn.appearance-btn .tab-icon {
-            writing-mode: horizontal-tb;
-            font-size: 14px;
-            margin-bottom: 2px;
-        }
-
-        .sidebar-toggle-btn.appearance-btn:hover {
-            background: linear-gradient(160deg, var(--accent-main), rgba(var(--accent-rgb), 0.72));
-            color: #fff;
-            transform: translateX(4px);
-            box-shadow: 5px 0 24px rgba(var(--accent-rgb), 0.65);
-        }
-
-        #appearance-sidebar {
-            border-right: 2px solid var(--accent-main);
-            background: linear-gradient(165deg, rgba(var(--accent-rgb), 0.14) 0%, var(--panel-bg) 38%);
         }
 
         .style-tiles-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
+            gap: 6px;
         }
 
         .style-tile {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), var(--input-bg));
+            background: var(--input-bg);
             border: 1px solid var(--panel-border);
-            border-radius: 10px;
-            padding: 9px 5px;
+            color: var(--text-main);
+            border-radius: 7px;
+            padding: 7px 4px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            color: var(--text-dim);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-
-        .style-tile::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -135%;
-            width: 75%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            transform: skewX(-22deg);
-            transition: left 0.45s ease;
-            pointer-events: none;
-        }
-
-        .style-tile:hover::after {
-            left: 150%;
-        }
-
-        .style-tile .tile-ico {
-            font-size: 18px;
-            transition: transform 0.22s ease;
-        }
-
-        .style-tile .tile-lbl {
-            font-size: 10px;
+            gap: 2px;
+            font-size: 11px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+            transition: all 0.2s ease;
         }
 
+        .style-tile.active,
         .style-tile:hover {
-            border-color: var(--accent-light);
-            color: var(--text-main);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 16px rgba(var(--accent-rgb), 0.35);
-        }
-
-        .style-tile:hover .tile-ico {
-            transform: scale(1.16);
-        }
-
-        .style-tile:active {
-            transform: scale(0.96);
-        }
-
-        .style-tile.active {
-            background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.36), rgba(var(--accent-rgb), 0.14));
             border-color: var(--accent-main);
-            color: #fff;
-            box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: rgba(var(--accent-rgb), 0.22);
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35);
         }
 
         .bg-pills-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .bg-pill {
-            position: relative;
-            overflow: hidden;
+            background: var(--input-bg);
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), var(--input-bg));
-            border: 1px solid var(--panel-border);
-            border-radius: 9px;
-            padding: 8px 11px;
-            cursor: pointer;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-dim);
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.2s ease;
         }
 
+        .bg-pill.active,
         .bg-pill:hover {
-            border-color: var(--accent-light);
-            color: var(--text-main);
-            transform: translateX(3px);
-            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.3);
-        }
-
-        .bg-pill:active {
-            transform: translateX(1px) scale(0.98);
-        }
-
-        .bg-pill.active {
-            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.1));
             border-color: var(--accent-main);
-            color: #fff;
-            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.42);
+            background: rgba(var(--accent-rgb), 0.2);
         }
 
-        .bg-pill .bg-dot {
-            width: 10px;
-            height: 10px;
+        .bg-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            display: inline-block;
             box-shadow: 0 0 8px currentColor;
         }
 
         .color-swatches-row {
             display: flex;
-            align-items: center;
             justify-content: space-between;
             gap: 6px;
-            padding: 4px 2px;
         }
 
         .color-swatch {
-            width: 31px;
-            height: 31px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.22);
+            border: 2px solid rgba(255, 255, 255, 0.25);
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
+        .color-swatch.active,
         .color-swatch:hover {
-            transform: scale(1.16);
-            box-shadow: 0 0 14px currentColor;
-        }
-
-        .color-swatch:active {
-            transform: scale(0.94);
-        }
-
-        .color-swatch.active {
+            transform: scale(1.15);
             border-color: #fff;
-            transform: scale(1.18);
-            box-shadow: 0 0 16px currentColor;
+            box-shadow: 0 0 12px currentColor;
         }
 
-        /* =====================================================================
-           PANEL BOCZNY: PRAWA STRONA (ROZWIJANY PORADNIK)
-           ===================================================================== */
+        /* --- PANEL BOCZNY PRAWY (PORADNIK) --- */
         .guide-panel {
             position: fixed;
             right: 0;
-            top: 230px;
-            width: 340px;
-            max-height: calc(100vh - 330px);
-            background: var(--panel-bg);
+            top: 165px;
+            width: 300px;
+            max-height: 70vh;
+            background: rgba(10, 13, 22, 0.94);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-top: 1px solid var(--panel-border);
-            border-left: 2px solid var(--accent-main);
-            border-bottom: 1px solid var(--panel-border);
+            border: 1px solid var(--accent-main);
+            border-right: none;
             border-radius: 12px 0 0 12px;
-            padding: 16px;
-            box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.8);
-            z-index: 205;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 14px;
+            z-index: 150;
+            box-shadow: -6px 0 30px rgba(0, 0, 0, 0.75);
             display: flex;
             flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .guide-panel.collapsed {
-            transform: translateX(340px);
+            transform: translateX(100%);
         }
 
         .guide-toggle-btn {
             position: absolute;
-            left: -44px;
-            top: 20px;
-            width: 44px;
-            background: linear-gradient(200deg, rgba(var(--accent-rgb), 0.28) 0%, #0d1017 100%);
+            left: -38px;
+            top: 14px;
+            width: 38px;
+            padding: 12px 6px;
+            background: linear-gradient(200deg, rgba(var(--accent-rgb), 0.35), rgba(11, 14, 23, 0.95));
             border: 1px solid var(--accent-main);
             border-right: none;
-            color: var(--text-main);
-            padding: 14px 8px;
-            border-radius: 12px 0 0 12px;
-            cursor: pointer;
-            font-family: 'Teko', sans-serif;
-            font-size: 16px;
-            letter-spacing: 2px;
+            border-radius: 10px 0 0 10px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
             writing-mode: vertical-rl;
             text-orientation: mixed;
-            box-shadow: -5px 4px 18px rgba(0, 0, 0, 0.65);
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-        }
-
-        .guide-toggle-btn .tab-icon {
-            writing-mode: horizontal-tb;
-            font-size: 14px;
-            margin-bottom: 2px;
+            gap: 4px;
+            box-shadow: -4px 0 16px rgba(var(--accent-rgb), 0.3);
+            transition: all 0.2s ease;
         }
 
         .guide-toggle-btn:hover {
@@ -943,7 +743,9 @@
         }
 
         header {
-            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.15) 0%, var(--panel-bg) 45%, var(--input-bg) 100%);
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.15) 0%, var(--panel-bg) 48%, var(--input-bg) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 2px solid var(--panel-border);
             border-left: 6px solid var(--accent-main);
             box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1044,12 +846,13 @@
 
         .card {
             background: var(--panel-bg);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--panel-border);
             border-top: 3px solid var(--accent-main);
             border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(var(--accent-rgb), 0.08);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--accent-rgb), 0.08);
             transition: all 0.35s ease;
             position: relative;
             scroll-margin-top: 90px;
@@ -1140,7 +943,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            background: rgba(11, 13, 18, 0.55);
+            background: rgba(8, 11, 18, 0.58);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--panel-border);
@@ -1500,8 +1303,9 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(11, 13, 18, 0.94);
-            backdrop-filter: blur(12px);
+            background: rgba(9, 12, 20, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-top: 3px solid var(--accent-main);
             padding: 15px 25px;
             z-index: 100;
@@ -1822,7 +1626,10 @@
         }
     </style>
 </head>
-<body data-theme="xmas" data-bg="xmas" data-style="default">
+<body data-theme="xmas" data-bg="vinewood" data-style="default">
+
+    <!-- ZIMOWA POŚWIATA NA KRAWĘDZIACH -->
+    <div class="winter-vignette" aria-hidden="true"></div>
 
     <!-- LAMPKI ŚWIĄTECZNE -->
     <div class="xmas-lights-bar" aria-hidden="true">
@@ -1926,7 +1733,7 @@
         </div>
     </div>
 
-    <!-- PANEL BOCZNY 2 (LEWY - NOWY STYL): WYGLĄD -->
+    <!-- PANEL BOCZNY 2 (LEWY): WYGLĄD -->
     <div class="sidebar-panel collapsed" id="appearance-sidebar">
         <button class="sidebar-toggle-btn appearance-btn" id="appearance-toggle">
             <span class="tab-icon">🎄</span>
@@ -1965,13 +1772,13 @@
                 <span>❄️</span>
             </div>
             <div class="bg-pills-list" id="bg-pills">
-                <button type="button" class="bg-pill active" data-bg-val="xmas">
-                    <span>🎄 Świąteczny LSC</span>
+                <button type="button" class="bg-pill active" data-bg-val="vinewood">
+                    <span>🌃 Los Santos Winter</span>
                     <span class="bg-dot" style="background: #ff2a3c; color: #ff2a3c;"></span>
                 </button>
                 <button type="button" class="bg-pill" data-bg-val="nightcity">
-                    <span>🌃 Night City (Bursztyn)</span>
-                    <span class="bg-dot" style="background: #ff6b00; color: #ff6b00;"></span>
+                    <span>🌇 Downtown Amber</span>
+                    <span class="bg-dot" style="background: #ff7b00; color: #ff7b00;"></span>
                 </button>
                 <button type="button" class="bg-pill" data-bg-val="vicecity">
                     <span>🌴 Vice City (Synthwave)</span>
@@ -1996,8 +1803,8 @@
             <div class="color-swatches-row" id="color-swatches">
                 <button type="button" class="color-swatch active" data-theme-val="xmas" style="background: #ff2a3c; color: #ff2a3c;" title="Świąteczna Czerwień"></button>
                 <button type="button" class="color-swatch" data-theme-val="purple" style="background: #bd00ff; color: #bd00ff;" title="Magic Purple"></button>
-                <button type="button" class="color-swatch" data-theme-val="amber" style="background: #ff6b00; color: #ff6b00;" title="Bursztynowy"></button>
-                <button type="button" class="color-swatch" data-theme-val="blue" style="background: #00e5ff; color: #00e5ff;" title="Baby Blue"></button>
+                <button type="button" class="color-swatch" data-theme-val="amber" style="background: #ff7b00; color: #ff7b00;" title="Bursztynowy"></button>
+                <button type="button" class="color-swatch" data-theme-val="blue" style="background: #00e5ff; color: #00e5ff;" title="Ice Blue"></button>
                 <button type="button" class="color-swatch" data-theme-val="green" style="background: #00ff66; color: #00ff66;" title="Neon Green"></button>
                 <button type="button" class="color-swatch" data-theme-val="pink" style="background: #ff007f; color: #ff007f;" title="Neon Pink"></button>
             </div>
@@ -2057,15 +1864,15 @@
             </div>
             <div class="brand-text">
                 <h1>🎄 SYSTEM ZLECEŃ - LOS SANTOS CUSTOMS</h1>
-                <p>WINTER EDITION // AUTORYZOWANY WARSZTAT</p>
+                <p>LOS SANTOS WINTER // AUTORYZOWANY WARSZTAT</p>
             </div>
             <div class="header-side-box">
-                <span class="hs-label">Tryb Pracy</span>
-                <span class="hs-val" style="color: var(--accent-light);">ŚWIĄTECZNY</span>
+                <span class="hs-label">Pogoda LS</span>
+                <span class="hs-val" style="color: #70f3ff;">❄️ OPADY ŚNIEGU</span>
             </div>
         </header>
 
-        <!-- CAŁY CZAS ELEGANCKIE WIDOCZNE MENU -->
+        <!-- CAŁY CZAS WIDOCZNE MENU -->
         <nav class="persistent-nav-menu" aria-label="Menu główne kalkulatora">
             <div class="nav-links-group">
                 <button type="button" class="nav-pill-btn active" onclick="scrollToSection('sec-vehicle', this)">⚙️ Pojazd</button>
@@ -2074,7 +1881,7 @@
                 <button type="button" class="nav-pill-btn" onclick="scrollToSection('sec-service', this)">🧰 Serwis</button>
                 <button type="button" class="nav-pill-btn" onclick="scrollToSection('sec-history', this)">📜 Historia</button>
                 <button type="button" class="nav-pill-btn" id="menu-open-appearance">🎨 Motyw</button>
-                <button type="button" class="nav-pill-btn" id="menu-open-analysis">📊 Analiza</button>
+                <button type="button" class="nav-pill-btn" id="menu-toggle-snow">❄️ Śnieg: WŁ</button>
             </div>
             <div class="nav-live-strip">
                 <span class="nav-mini-stat">Rabat: <strong id="nav-disc-badge">0%</strong></span>
@@ -2532,8 +2339,8 @@
             <div class="card-title">
                 <span>📜 Historia Ostatnich Zleceń</span>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn btn-action" style="padding: 4px 12px; font-size: 14px;" id="btn-save-history">💾 Zapisz bieżące zlecenie</button>
-                    <button class="btn btn-reset" style="padding: 4px 12px; font-size: 14px;" id="btn-clear-history">🗑️ Wyczyść historię</button>
+                    <button type="button" class="btn btn-action" style="padding: 4px 12px; font-size: 14px;" id="btn-save-history">💾 Zapisz bieżące zlecenie</button>
+                    <button type="button" class="btn btn-reset" style="padding: 4px 12px; font-size: 14px;" id="btn-clear-history">🗑️ Wyczyść historię</button>
                 </div>
             </div>
             <div id="history-container" style="display: flex; flex-direction: column; gap: 8px;">
@@ -2558,7 +2365,7 @@
             <div class="stat-box">
                 <span class="label">
                     Do Zapłaty (Faktura)
-                    <button class="btn-copy" id="btn-copy-invoice" title="Kopiuj kwotę do gry">📋 Kopiuj</button>
+                    <button type="button" class="btn-copy" id="btn-copy-invoice" title="Kopiuj kwotę do gry">📋 Kopiuj</button>
                 </span>
                 <span class="value final" id="res-final">0 $</span>
             </div>
@@ -2569,7 +2376,7 @@
             </div>
 
             <div style="display: flex; gap: 10px;">
-                <button class="btn btn-reset" id="btn-reset">Resetuj</button>
+                <button type="button" class="btn btn-reset" id="btn-reset">Resetuj</button>
             </div>
         </div>
     </div>
@@ -2620,32 +2427,54 @@
             }
         });
 
-        document.getElementById('menu-open-analysis').addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
-            if (!sidebar.classList.contains('collapsed')) {
-                appearanceSidebar.classList.add('collapsed');
+        // --- PRZEŁĄCZNIK ŚNIEGU W MENU ---
+        const snowToggleBtn = document.getElementById('menu-toggle-snow');
+        function applySnowState(enabled, silent = false) {
+            document.body.classList.toggle('snow-off', !enabled);
+            localStorage.setItem('lsc_snow_enabled', enabled ? 'true' : 'false');
+            snowToggleBtn.innerText = enabled ? '❄️ Śnieg: WŁ' : '❄️ Śnieg: WYŁ';
+            if (!silent) {
+                showToast(enabled ? '❄️ Opady śniegu włączone' : '🌃 Opady śniegu wyłączone');
             }
+        }
+
+        snowToggleBtn.addEventListener('click', () => {
+            const currentlyEnabled = !document.body.classList.contains('snow-off');
+            applySnowState(!currentlyEnabled);
         });
 
-        // --- GENERATOR PADĄCEGO ŚNIEGU ---
+        const savedSnow = localStorage.getItem('lsc_snow_enabled');
+        if (savedSnow === 'false') {
+            applySnowState(false, true);
+        }
+
+        // --- GENERATOR REALISTYCZNEGO WIELOWARSTWOWEGO ŚNIEGU ---
         function initSnowfall() {
             const snowContainer = document.getElementById('snow-container');
             if (!snowContainer) return;
             const isMobile = window.innerWidth < 768;
-            const flakesCount = isMobile ? 16 : 28;
-            const glyphs = ['❄', '❅', '•'];
+            const flakesCount = isMobile ? 24 : 46;
+            const glyphs = ['❄', '❅', '•', '•'];
             const fragment = document.createDocumentFragment();
 
             for (let i = 0; i < flakesCount; i++) {
                 const flake = document.createElement('span');
-                flake.className = 'snowflake';
-                flake.innerText = glyphs[i % glyphs.length];
+                const isFar = i % 2 === 0;
+                flake.className = isFar ? 'snowflake far' : 'snowflake';
+                flake.innerText = isFar ? '•' : glyphs[i % glyphs.length];
+
                 const left = (Math.random() * 100).toFixed(1);
-                const size = (10 + Math.random() * 9).toFixed(1);
-                const duration = (8.5 + Math.random() * 9.5).toFixed(1);
-                const delay = (-Math.random() * 12).toFixed(1);
-                const drift = (Math.random() * 36 - 18).toFixed(1) + 'px';
-                const opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+                const size = isFar
+                    ? (6 + Math.random() * 5).toFixed(1)
+                    : (11 + Math.random() * 9).toFixed(1);
+                const duration = isFar
+                    ? (13 + Math.random() * 9).toFixed(1)
+                    : (7.5 + Math.random() * 6.5).toFixed(1);
+                const delay = (-Math.random() * 14).toFixed(1);
+                const drift = (Math.random() * 44 - 22).toFixed(1) + 'px';
+                const opacity = isFar
+                    ? (0.28 + Math.random() * 0.32).toFixed(2)
+                    : (0.55 + Math.random() * 0.4).toFixed(2);
 
                 flake.style.left = `${left}%`;
                 flake.style.fontSize = `${size}px`;
@@ -2660,7 +2489,7 @@
         }
         initSnowfall();
 
-        // --- OBSŁUGA NOWEGO INTERFEJSU WYGLĄDU (KAFELKI, PILLE, KÓŁKA) ---
+        // --- OBSŁUGA WYGLĄDU (KAFELKI, PILLE, KÓŁKA) ---
         const styleTiles = document.querySelectorAll('.style-tile');
         const bgPills = document.querySelectorAll('.bg-pill');
         const colorSwatches = document.querySelectorAll('.color-swatch');
@@ -2683,6 +2512,7 @@
         if (savedStyle) applyStyle(savedStyle, true);
 
         const bgToThemeMap = {
+            vinewood: 'xmas',
             xmas: 'xmas',
             default: 'xmas',
             nightcity: 'amber',
@@ -2729,7 +2559,7 @@
         if (savedBg && bgToThemeMap[savedBg]) {
             applyBg(savedBg, true);
         } else {
-            applyBg('xmas', true);
+            applyBg('vinewood', true);
         }
 
         const savedTheme = localStorage.getItem('lsc_color_theme');
@@ -3436,7 +3266,7 @@
 
             const discountableBase = (totalVisCost * (1 - activeMainDiscount))
                 + (brakes * 1500000 * (1 - activeMainDiscount))
-                + (drift * 150050 * (1 - activeMainDiscount))
+                + (drift * 150000 * (1 - activeMainDiscount))
                 + (wash * washUnitPrice)
                 + (repIn * repInUnitPrice)
                 + (repOut * 7500)
@@ -3450,12 +3280,12 @@
             const ftDiscountVal = activeFtCost * ftEffectiveDiscountRate;
             const finalFtCost = activeFtCost - ftDiscountVal;
 
-            const discountVal = (totalVisCost + (brakes * 1500000) + (drift * 150050)) * activeMainDiscount;
+            const discountVal = (totalVisCost + (brakes * 1500000) + (drift * 150000)) * activeMainDiscount;
 
             const finalInvoice = discountableBase + finalFtCost + enginesTotalCost + cashOnlyTotal;
             currentFinalNumeric = Math.round(finalInvoice);
 
-            const rawTotal = totalVisCost + activeFtCost + (brakes * 1500000) + (drift * 150050) + (v6 * baseV6) + (v8 * baseV8) + (v10 * baseV10) + (wash * 3000) + (repIn * 5000) + (repOut * 7500) + (kit * 2000) + packCost + cashOnlyTotal;
+            const rawTotal = totalVisCost + activeFtCost + (brakes * 1500000) + (drift * 150000) + (v6 * baseV6) + (v8 * baseV8) + (v10 * baseV10) + (wash * 3000) + (repIn * 5000) + (repOut * 7500) + (kit * 2000) + packCost + cashOnlyTotal;
 
             const totalDiscountSum = discountVal + ftDiscountVal + ((v6 * baseV6 + v8 * baseV8 + v10 * baseV10) - enginesTotalCost);
 
@@ -3470,7 +3300,7 @@
 
             document.getElementById('sb-ft-val').innerText = fmt(activeFtCost);
             document.getElementById('sb-vis-val').innerText = fmt(totalVisCost);
-            document.getElementById('sb-tech-val').innerText = fmt(enginesTotalCost + (brakes * 1500000) + (drift * 150050) + cashOnlyTotal);
+            document.getElementById('sb-tech-val').innerText = fmt(enginesTotalCost + (brakes * 1500000) + (drift * 150000) + cashOnlyTotal);
             document.getElementById('sb-serv-val').innerText = fmt((wash * washUnitPrice) + (repIn * repInUnitPrice) + (repOut * 7500) + (kit * 2000) + packCost);
 
             document.getElementById('sb-p-tablet').innerText = fmt(fixedNitroSuspProfit);
